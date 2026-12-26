@@ -1,7 +1,7 @@
 ---
 layout: single
 title:  "Responsible AI Use: lessons from building fast for a small team"
-date:   2025-04-03
+date:   2026-08-06
 categories: software-engineering
 tags:
   - sofware-engineering
