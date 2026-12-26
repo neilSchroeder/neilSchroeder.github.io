@@ -1,0 +1,23 @@
+- id: nasa-werk-viewer
+  name: NASA WERK Viewer
+  category: Climate data
+  description: I built a website where folks can view and download California lidar data directly from their browser.
+  url: https://neilschroeder.github.io/nasa-werk-viewer/
+  action: Open the viewer
+  image_alt: Open the NASA WERK Viewer, shown here with a California lidar map
+
+- id: climakitae
+  name: climakitae
+  category: Python toolkit
+  description: I am the lead developer of the climakitae Python toolkit for retrieving and analyzing climate data through the Cal-Adapt Analytics Engine.
+  url: https://github.com/cal-adapt/climakitae
+  action: Explore the toolkit
+  image_alt: Open the climakitae GitHub repository, shown here with the opening of its README
+
+- id: tango
+  name: Tango
+  category: Puzzle game
+  description: I love the LinkedIn puzzle game Tango, so I built a browser and mobile compatible version of it. Use the clues to fill the grid with suns and moons.
+  url: https://neilschroeder.github.io/tango/
+  action: Play Tango
+  image_alt: Open Tango, shown here with its sun and moon puzzle grid

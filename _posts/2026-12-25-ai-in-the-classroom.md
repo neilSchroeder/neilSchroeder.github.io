@@ -1,6 +1,7 @@
 ---
 layout: single
-title:  "AI in the Classroom: Christmas musings, observations, and reflections on options for AI as an educational tool"
+title:  "AI in the Classroom"
+classes: classroom-essay
 date:   2026-12-25
 categories: software-engineering
 tags:
@@ -8,6 +9,8 @@ tags:
   - machine-learning
   - llms
 ---
+
+<p class="classroom-essay__subtitle">Christmas musings, observations, and reflections on options for AI as an educational tool</p>
 
 ## My background
 

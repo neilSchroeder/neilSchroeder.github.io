@@ -1,0 +1,11 @@
+<article class="project-feature">
+  <a class="project-feature__preview" href="{{ include.project.url | escape }}">
+    <img src="{{ '/assets/images/' | append: include.project.id | append: '.webp' | relative_url }}" alt="{{ include.project.image_alt | escape }}" width="1280" height="820" loading="lazy">
+  </a>
+  <div class="project-feature__copy">
+    <p class="eyebrow">{{ include.project.category | escape }}</p>
+    <h3>{{ include.project.name | escape }}</h3>
+    <p>{{ include.project.description | escape }}</p>
+    <a class="text-link" href="{{ include.project.url | escape }}">{{ include.project.action | escape }} <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</article>
