@@ -27,6 +27,49 @@ classes: wide
   </article>
 </div>
 
+<h2>Experience</h2>
+<div class="writing-list experience-list">
+  <article class="writing-list__item">
+    <span class="eyebrow">Mar 2025 &ndash; Present</span>
+    <div>
+      <h3>Senior Python Developer</h3>
+      <p>Eagle Rock Analytics</p>
+    </div>
+  </article>
+  <article class="writing-list__item">
+    <span class="eyebrow">Jul 2024 &ndash; Mar 2025</span>
+    <div>
+      <h3>Machine Learning Consultant</h3>
+      <p>iSEEK</p>
+    </div>
+  </article>
+  <article class="writing-list__item">
+    <span class="eyebrow">Sep 2024 &ndash; Feb 2025</span>
+    <div>
+      <h3>Senior Data Scientist</h3>
+      <p>Huntington National Bank</p>
+    </div>
+  </article>
+</div>
+
+<h2>Education</h2>
+<div class="writing-list experience-list">
+  <article class="writing-list__item">
+    <span class="eyebrow">2017 &ndash; 2024</span>
+    <div>
+      <h3>Doctor of Philosophy</h3>
+      <p>University of Minnesota Twin Cities</p>
+    </div>
+  </article>
+  <article class="writing-list__item">
+    <span class="eyebrow">2014 &ndash; 2017</span>
+    <div>
+      <h3>Bachelor's degree</h3>
+      <p>University of Minnesota</p>
+    </div>
+  </article>
+</div>
+
 <h2>Selected Publications</h2>
 <div class="writing-list publication-list">
   <article class="writing-list__item">

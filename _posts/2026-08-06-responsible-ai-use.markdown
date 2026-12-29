@@ -2,9 +2,10 @@
 layout: single
 title:  "Responsible AI Use: lessons from building fast for a small team"
 date:   2026-08-06
+excerpt: "Lessons from using AI for game development, cloud engineering, and scientific software on a small team."
 categories: software-engineering
 tags:
-  - sofware-engineering
+  - software-engineering
   - machine-learning
   - llms
 ---

@@ -2,6 +2,7 @@
 layout: single
 title:  "Software Philosophy - Clean Code And Philosophies of Software Design"
 date:   2025-02-24
+excerpt: "How my experience in academia and industry shaped my approach to clean code, refactoring, and software design."
 categories: software-engineering
 tags:
   - clean-code

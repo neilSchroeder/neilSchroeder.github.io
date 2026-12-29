@@ -1,10 +1,11 @@
 ---
 layout: single
 title:  "Scientific Software Development and Vibe Coding"
-date:   2025-04-03
+date:   2026-04-03
+excerpt: "Reflections on AI-assisted scientific development and the skills that may be lost as these tools spread."
 categories: software-engineering
 tags:
-  - sofware-engineering
+  - software-engineering
   - machine-learning
   - academia
 ---

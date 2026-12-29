@@ -1,7 +1,7 @@
 ---
 layout: single
 author_profile: false
-title: " "
+title: "Neil Schroeder"
 classes: wide home-page
 ---
 
@@ -25,39 +25,21 @@ classes: wide home-page
     </div>
 
     <figure class="home-portrait">
-      <img src="{{ '/assets/images/avatar_professional.jpg' | relative_url }}" alt="Neil Schroeder" width="420" height="420">
+      <img src="{{ '/assets/images/avatar_professional.webp' | relative_url }}" alt="Neil Schroeder" width="840" height="891" fetchpriority="high">
       <figcaption>Minneapolis, Minnesota</figcaption>
     </figure>
   </section>
 
-  <section class="home-feature" aria-labelledby="featured-title" data-project-carousel>
+  <section class="home-feature" aria-labelledby="featured-title">
     <div class="section-heading">
       <h2 id="featured-title">Featured projects</h2>
     </div>
-    <div class="project-carousel__stage">
-      <div class="project-carousel__slides">
-        {% for project in site.data.projects %}
-          <div data-carousel-slide>
-            {% include project-feature.html project=project %}
-          </div>
-        {% endfor %}
-      </div>
-      <button class="project-carousel__arrow project-carousel__arrow--previous" type="button" data-carousel-previous aria-label="Previous project" hidden>
-        <span aria-hidden="true">&lsaquo;</span>
-      </button>
-      <button class="project-carousel__arrow project-carousel__arrow--next" type="button" data-carousel-next aria-label="Next project" hidden>
-        <span aria-hidden="true">&rsaquo;</span>
-      </button>
-    </div>
-    <div class="project-carousel__controls" data-carousel-controls hidden>
+    <div class="featured-projects">
       {% for project in site.data.projects %}
-        <button class="project-carousel__indicator" type="button" data-carousel-indicator aria-label="Show {{ project.name | escape }}"></button>
+        {% include project-feature.html project=project %}
       {% endfor %}
-      <button class="project-carousel__toggle" type="button" data-carousel-toggle>Pause</button>
-      <span class="visually-hidden" data-carousel-status role="status"></span>
     </div>
   </section>
-  <script src="{{ '/assets/js/project-carousel.js' | relative_url }}" defer></script>
 
   <section class="home-writing" aria-labelledby="recent-title">
     <div class="section-heading">

@@ -3,6 +3,7 @@ layout: single
 title:  "AI in the Classroom"
 classes: classroom-essay
 date:   2026-12-25
+excerpt: "Reflections on how AI may change learning, research, and the skills students develop."
 categories: software-engineering
 tags:
   - education
