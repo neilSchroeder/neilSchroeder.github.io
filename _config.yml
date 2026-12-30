@@ -97,7 +97,7 @@ social:
 
 # Analytics
 analytics:
-  provider               : false # false (default), "google", "google-universal", "google-gtag", "custom"
+  provider               : "custom" # Cloudflare Web Analytics on the homepage only
   google:
     tracking_id          :
     anonymize_ip         : # true, false (default)
