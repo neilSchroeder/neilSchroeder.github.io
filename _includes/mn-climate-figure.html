@@ -1,0 +1,6 @@
+<figure class="climate-figure mn-climate-figure">
+  <a href="{{ '/assets/images/mn-climate/' | append: include.src | relative_url }}">
+    <img src="{{ '/assets/images/mn-climate/' | append: include.src | relative_url }}" alt="{{ include.alt }}" width="{{ include.width | default: 1600 }}" height="{{ include.height | default: 672 }}" loading="lazy" decoding="async">
+  </a>
+  <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+</figure>

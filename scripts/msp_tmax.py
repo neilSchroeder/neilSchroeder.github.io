@@ -116,6 +116,35 @@ def by_year(tmax: pd.Series) -> tuple[pd.DataFrame, pd.Timestamp]:
     return frame.pivot(index="year", columns="doy", values="value"), last_obs
 
 
+def ordinal(n: int) -> str:
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def year_to_date(tmax: pd.Series, table: pd.DataFrame, last_obs: pd.Timestamp) -> dict[str, object]:
+    """Compare this year's raw daily highs, through ``last_obs``, with the smoothed normal and past years."""
+    normal = table.loc[NORMAL_YEARS[0] : NORMAL_YEARS[1]].mean()
+    raw = tmax.loc[:last_obs]
+    raw = raw[~((raw.index.month == 2) & (raw.index.day == 29))]
+    raw_table = pd.DataFrame(
+        {"value": raw.to_numpy(), "year": raw.index.year, "doy": [day_index(day) for day in raw.index]}
+    ).pivot(index="year", columns="doy", values="value")
+
+    window = raw_table.loc[:, : day_index(last_obs)]
+    current = window.loc[last_obs.year].dropna()
+    # Rank only years with nearly complete records for the same calendar window.
+    means = window[window.notna().mean(axis=1) >= 0.9].mean(axis=1)
+    warmer = int((means > means.loc[last_obs.year]).sum())
+    rank = warmer + 1 if warmer < len(means) / 2 else len(means) - warmer
+    return {
+        "anomaly_f": round(float((current - normal[current.index]).mean()), 1),
+        "days_above": int((current > normal[current.index]).sum()),
+        "days_observed": len(current),
+        "rank_text": f"{ordinal(rank)} {'warmest' if warmer < len(means) / 2 else 'coolest'}",
+        "year_complete": last_obs.month == 12 and last_obs.day == 31,
+    }
+
+
 def style_axis(ax: plt.Axes, compact: bool, tick_font: str) -> None:
     ax.set_ylim(-12, 95)
     month_starts = [pd.Timestamp(2001, m, 1).day_of_year - 1 for m in range(1, 13)]
@@ -209,7 +238,9 @@ def save_webp(fig: plt.Figure, path: Path) -> None:
 
 def main() -> None:
     title_font, body_font = load_fonts()
-    table, last_obs = by_year(fetch_tmax())
+    tmax = fetch_tmax()
+    table, last_obs = by_year(tmax)
+    ytd = year_to_date(tmax, table, last_obs)
     save_webp(draw(table, last_obs, False, title_font, body_font), OUT_DIR / "msp-tmax.webp")
     save_webp(draw(table, last_obs, True, title_font, body_font), OUT_DIR / "msp-tmax-compact.webp")
     (ROOT / "_data" / "msp_tmax.yml").write_text(
@@ -217,7 +248,12 @@ def main() -> None:
         f"last_date: {last_obs:%Y-%m-%d}\n"
         f"normal: {NORMAL_YEARS[0]}–{NORMAL_YEARS[1]}\n"
         f"smooth_days: {SMOOTH_DAYS}\n"
-        f"station: {STATION}\n",
+        f"station: {STATION}\n"
+        f"anomaly_f: {ytd['anomaly_f']}\n"
+        f"days_above: {ytd['days_above']}\n"
+        f"days_observed: {ytd['days_observed']}\n"
+        f"rank_text: {ytd['rank_text']}\n"
+        f"year_complete: {str(ytd['year_complete']).lower()}\n",
         encoding="utf-8",
     )
     print(f"Plotted {table.index.min()} to {last_obs:%Y-%m-%d} in {OUT_DIR}")

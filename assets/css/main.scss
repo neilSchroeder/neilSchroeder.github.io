@@ -120,13 +120,23 @@ a {
   margin-right: auto;
 }
 
-.masthead__name {
+.masthead .masthead__name {
+  align-items: center;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
   color: var(--heading);
+  display: inline-flex;
   font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
   font-weight: 600;
-  font-size: 1rem;
-  white-space: nowrap;
+  height: 2.25rem;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  // Optical centering: Newsreader caps sit high, and letter-spacing trails the S.
+  padding: 0.28em 0 0 0.04em;
   text-decoration: none;
+  width: 2.25rem;
 
   &:hover {
     color: var(--amber);
@@ -268,10 +278,6 @@ html[data-theme="light"] .theme__icon--sun {
 }
 
 @media (max-width: 37.5em) {
-  .masthead__name {
-    font-size: 0.95rem;
-  }
-
   .greedy-nav > .visible-links,
   .greedy-nav > .greedy-nav__toggle,
   .greedy-nav > .hidden-links {
@@ -466,7 +472,7 @@ html[data-theme="light"] .theme__icon--sun {
 /* Homepage */
 
 .home-page {
-  .page__header {
+  .page__inner-wrap > header {
     display: none;
   }
 
@@ -490,119 +496,231 @@ html[data-theme="light"] .theme__icon--sun {
   max-width: 74rem;
 }
 
-.home-topline {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
-
-  + .home-intro {
-    clear: both;
-    padding-top: clamp(1rem, 2vw, 1.5rem);
-  }
-}
-
-// Let the climate card sit beside the page title on wide screens.
-@media (min-width: 48.0625em) {
-  .home-page .page__inner-wrap > header {
-    float: left;
-  }
-
-  .home-page .page .page__inner-wrap .page__content {
-    clear: none;
-    float: none;
-  }
-
-  .home-topline {
-    padding-top: 0;
-  }
-}
-
-.climate-glance {
-  --data-bg: #062a4b;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  color: var(--text);
+.home-hero {
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 4.5rem);
   display: grid;
-  gap: 0.5rem;
-  grid-template-columns: auto auto;
-  padding: 0.5rem;
-  text-decoration: none;
-  transition: border-color 180ms ease;
+  grid-template-areas:
+    "data chart"
+    "intro intro";
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+  row-gap: 2.5rem;
+}
 
-  &:visited {
-    color: var(--text);
+.home-hero__data {
+  grid-area: data;
+
+  .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1.5;
   }
+}
 
-  &:hover,
-  &:focus-visible {
-    border-color: var(--teak);
-    color: var(--text);
+.home-hero .home-hero__headline {
+  color: var(--heading);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0 0 1rem;
+  max-width: 16ch;
 
-    .climate-glance__more {
-      color: var(--amber);
+  strong {
+    color: var(--amber);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.home-hero .home-hero__stat {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 34rem;
+}
+
+.home-hero__intro {
+  align-items: center;
+  border-top: 1px solid var(--border);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  display: grid;
+  grid-area: intro;
+  grid-template-areas: "portrait about";
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  padding-top: 2rem;
+  row-gap: 1rem;
+}
+
+.home-hero__about {
+  grid-area: about;
+
+  h1 {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    line-height: 1.1;
+    margin: 0;
+
+    .header-link {
+      display: none;
     }
   }
 }
 
-.climate-glance__chart,
-.climate-glance__map {
-  background: var(--data-bg);
-  border-radius: 2px;
-  display: block;
-  height: 7.5rem;
+.home-hero__portrait {
+  grid-area: portrait;
+  margin: 0;
+  max-width: 20rem;
+
+  img {
+    aspect-ratio: 4 / 5;
+    border-radius: 3px;
+    display: block;
+    filter: saturate(0.82) contrast(1.03);
+    object-fit: cover;
+    width: 100%;
+  }
+
 }
 
-.climate-glance__chart {
-  aspect-ratio: 800 / 440;
-  width: auto;
-}
 
-.climate-glance__map {
-  aspect-ratio: 97.4 / 108;
-  padding: 0.6rem;
-  width: auto;
-}
-
-.climate-glance__state {
-  fill: #0b3a63;
-  stroke: #7fb2dd;
-  stroke-linejoin: round;
-  stroke-width: 1;
-}
-
-.climate-glance__pin {
-  fill: #e0b058;
-}
-
-.climate-glance__pin-dot {
-  fill: var(--data-bg);
-}
-
-.climate-glance__label {
-  fill: #ffffff;
-  font-family: "Libre Franklin", sans-serif;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.climate-glance__caption {
-  align-items: baseline;
-  display: flex;
+.home-hero .home-hero__role {
+  color: var(--teak);
   font-size: 0.75rem;
-  gap: 1rem;
-  grid-column: 1 / -1;
-  justify-content: space-between;
-  padding: 0 0.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0.4rem 0 1.25rem;
+  text-transform: uppercase;
+}
 
-  strong {
-    color: var(--heading);
+.home-hero .home-hero__lede {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0 0 1.5rem;
+  max-width: 36rem;
+}
+
+// The chart image is always dark, so its frame uses fixed colors in both themes.
+.climate-chart {
+  --data-bg: #062a4b;
+  background: var(--data-bg);
+  border-radius: 4px;
+  box-shadow: 0 1.25rem 3rem var(--shadow);
+  color: #ffffff;
+  display: block;
+  grid-area: chart;
+  overflow: hidden;
+  text-decoration: none;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+
+  &:visited,
+  &:hover {
+    color: #ffffff;
+  }
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 1.5rem 3.5rem var(--shadow);
+
+    .climate-chart__more {
+      color: #efbd5e;
+      text-decoration: underline;
+    }
   }
 }
 
-.climate-glance__more {
-  color: var(--sage);
+@media (prefers-reduced-motion: no-preference) {
+  .climate-chart:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.climate-chart__plot {
+  display: block;
+  position: relative;
+
+  img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+}
+
+.climate-chart__map {
+  height: auto;
+  position: absolute;
+  right: 3%;
+  top: 5%;
+  width: 14%;
+}
+
+.climate-chart__state {
+  fill: #0b3a63;
+  stroke: #7fb2dd;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.climate-chart__pin {
+  fill: #e0b058;
+}
+
+.climate-chart__pin-dot {
+  fill: var(--data-bg);
+}
+
+.climate-chart__caption {
+  align-items: center;
+  border-top: 1px solid #1d4166;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+}
+
+.climate-chart__legend {
+  color: #a9b8c8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.climate-chart__key {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.45rem;
+
+  &::before {
+    border-radius: 2px;
+    content: "";
+    display: inline-block;
+    height: 3px;
+    width: 1.1rem;
+  }
+}
+
+.climate-chart__key--now {
+  color: #ffffff;
+  font-weight: 700;
+
+  &::before {
+    background: #ffffff;
+    height: 4px;
+  }
+}
+
+.climate-chart__key--normal::before {
+  background: #d9dde2;
+}
+
+.climate-chart__key--past::before {
+  background: linear-gradient(90deg, #440154, #3b528b, #21918c, #5ec962, #fde725);
+}
+
+.climate-chart__more {
+  color: #e0b058;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -624,6 +742,24 @@ html[data-theme="light"] .theme__icon--sun {
   }
 }
 
+.mn-climate-figure {
+  margin: 1.5rem 0 2.25rem;
+}
+
+.mn-climate-methods {
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1rem;
+
+  summary {
+    color: var(--heading);
+    cursor: pointer;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+}
+
 .eyebrow {
   color: var(--teak);
   font-size: 0.75rem;
@@ -633,37 +769,10 @@ html[data-theme="light"] .theme__icon--sun {
   text-transform: uppercase;
 }
 
-.home-intro {
-  align-items: center;
-  display: grid;
-  gap: clamp(2.5rem, 7vw, 7rem);
-  grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr);
-  padding: clamp(2.75rem, 5vw, 4.5rem) 0;
-}
-
-.home-intro__copy h1 {
-  font-size: clamp(3.6rem, 8vw, 7.4rem);
-  line-height: 0.88;
-  margin: 0 0 1.5rem;
-  max-width: 8ch;
-
-  .header-link {
-    display: none;
-  }
-}
-
-.home-intro__lede {
-  color: var(--text-muted);
-  font-size: 1.12rem;
-  line-height: 1.75;
-  margin: 0 0 2rem;
-  max-width: 38rem;
-}
-
 .home-intro__actions {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.75rem;
 }
 
@@ -707,26 +816,6 @@ html[data-theme="light"] .theme__icon--sun {
   &:hover {
     border-color: var(--teak);
     color: var(--teak);
-  }
-}
-
-.home-portrait {
-  margin: 0;
-
-  img {
-    aspect-ratio: 4 / 5;
-    border-radius: 3px;
-    display: block;
-    filter: saturate(0.82) contrast(1.03);
-    object-fit: cover;
-    width: 100%;
-  }
-
-  figcaption {
-    color: var(--text-muted);
-    font-size: 0.72rem;
-    margin-top: 0.8rem;
-    text-transform: uppercase;
   }
 }
 
@@ -827,72 +916,43 @@ html[data-theme="light"] .theme__icon--sun {
 }
 
 @media (max-width: 48em) {
-  .home-shell {
-    display: flex;
-    flex-direction: column;
+  .home-hero {
+    grid-template-areas:
+      "data"
+      "chart"
+      "intro";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    padding-top: 1.5rem;
+    row-gap: 1.5rem;
   }
 
-  .home-topline {
-    justify-content: stretch;
-    order: 1;
-    padding-top: 0;
-
-    + .home-intro {
-      padding-top: 1.35rem;
-    }
+  .home-hero .home-hero__headline {
+    font-size: 2rem;
+    max-width: none;
   }
 
-  .home-feature,
-  .home-writing {
-    order: 2;
+  .home-hero__intro {
+    grid-template-areas:
+      "portrait"
+      "about";
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 1.5rem;
   }
 
-  .climate-glance {
-    grid-template-columns: minmax(0, 2.02fr) minmax(0, 1fr);
-    width: 100%;
+  .home-intro__actions .button {
+    flex: 1 1 auto;
+    font-size: 0.82rem;
+    padding-inline: 0.7rem;
   }
 
-  .climate-glance__chart,
-  .climate-glance__map {
-    height: auto;
-    width: 100%;
+  .home-hero__portrait img {
+    aspect-ratio: 4 / 3;
+    object-position: center 35%;
   }
 
-  .home-intro {
-    gap: 1.35rem;
-    grid-template-columns: 1fr;
-    padding-top: 1.35rem;
-  }
-
-  .home-intro__copy h1 {
-    font-size: 4rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .home-intro__copy .eyebrow {
-    font-size: 0.75rem;
-    line-height: 1.4;
-    margin-bottom: 0.65rem;
-  }
-
-  .home-intro__lede {
-    font-size: 1rem;
-    line-height: 1.55;
-    margin-bottom: 1rem;
-  }
-
-  .home-portrait {
-    max-width: 20rem;
-
-    img {
-      aspect-ratio: 4 / 3;
-      margin-bottom: 0;
-      object-position: center 35%;
-    }
-
-    figcaption {
-      margin-top: 0.35rem;
-    }
+  .climate-chart__map {
+    width: 16%;
   }
 
   .project-feature {
@@ -906,8 +966,8 @@ html[data-theme="light"] .theme__icon--sun {
 }
 
 @media (max-width: 24em) {
-  .home-intro__copy h1 {
-    font-size: 3.2rem;
+  .home-hero .home-hero__headline {
+    font-size: 1.75rem;
   }
 
   .section-heading {
