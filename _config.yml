@@ -146,6 +146,7 @@ include:
   - _pages
   - .htaccess
 exclude:
+  - scripts
   - "*.sublime-project"
   - "*.sublime-workspace"
   - vendor

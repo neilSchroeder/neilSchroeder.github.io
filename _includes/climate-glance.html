@@ -1,0 +1,14 @@
+{% assign msp = site.data.msp_tmax %}
+<a class="climate-glance" href="{{ '/work/climate/' | relative_url }}">
+  <img class="climate-glance__chart" src="{{ '/assets/images/msp-tmax-compact.webp' | relative_url }}" alt="Chart of daily high temperatures at Minneapolis–St. Paul for each year since {{ msp.first_year }}. A thick white line shows {{ msp.last_date | date: '%Y' }}, and a gray line shows the {{ msp.normal }} normal." width="800" height="440">
+  <svg class="climate-glance__map" viewBox="0 0 97.4 108" role="img" aria-label="Map of Minnesota with a pin at Minneapolis–St. Paul">
+    <path class="climate-glance__state" d="M65.2 49.5 64.3 48.8 62.0 50.2 62.0 60.2 61.3 61.3 57.9 62.7 55.2 66.3 55.0 68.7 56.4 68.9 57.8 71.0 56.5 73.6 56.7 76.5 55.9 82.8 59.0 85.8 61.4 86.1 62.7 88.0 66.3 89.8 66.8 92.1 70.2 95.0 72.1 95.6 74.3 99.3 74.0 102.0 74.6 104.0 72.8 104.0 13.1 104.0 13.1 73.5 10.4 71.5 8.4 68.2 11.6 64.6 11.8 62.7 11.4 55.9 10.0 54.1 9.0 50.4 9.2 45.8 8.8 45.1 8.4 34.2 6.1 28.4 5.2 25.1 4.8 18.2 5.5 15.9 4.0 10.5 28.4 10.5 28.4 4.0 30.7 4.2 32.2 5.5 33.8 14.3 35.0 15.4 38.9 15.6 39.3 16.5 43.8 16.8 44.3 18.7 48.2 18.2 48.2 17.5 51.2 16.6 53.9 16.9 56.9 18.3 57.7 20.1 59.5 19.9 61.1 23.7 61.8 22.2 64.8 21.4 65.3 23.0 68.8 24.1 68.8 25.6 70.5 26.8 74.1 26.2 76.2 24.5 79.1 23.5 80.1 26.0 82.1 25.4 84.5 26.0 87.2 25.6 90.4 27.7 93.4 27.4 93.2 28.3 89.2 30.4 83.8 32.1 80.2 33.9 75.1 38.3 73.0 41.0 69.6 44.0 64.3 48.1 65.2 49.5Z"/>
+    <path class="climate-glance__pin" d="M51 80.5c-1.6-4.2-6-7.2-6-11.5a6 6 0 0 1 12 0c0 4.3-4.4 7.3-6 11.5Z"/>
+    <circle class="climate-glance__pin-dot" cx="51" cy="69" r="2.2"/>
+    <text class="climate-glance__label" x="40" y="72" text-anchor="end">MSP</text>
+  </svg>
+  <span class="climate-glance__caption">
+    <span><strong>Daily highs at MSP</strong> {{ msp.first_year }}–{{ msp.last_date | date: '%Y' }}</span>
+    <span class="climate-glance__more">My climate work <span aria-hidden="true">&rarr;</span></span>
+  </span>
+</a>

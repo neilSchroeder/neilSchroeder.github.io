@@ -1,0 +1,62 @@
+name: Update MSP temperature chart
+
+on:
+  schedule:
+    # Midnight Central time, all year.
+    - cron: "0 0 * * *"
+      timezone: "America/Chicago"
+    # Catch-up run: ACIS often posts the previous day after midnight.
+    - cron: "0 7 * * *"
+      timezone: "America/Chicago"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-msp-chart
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Cache fonts
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/msp-tmax
+          key: msp-tmax-fonts-${{ hashFiles('scripts/msp_tmax.py') }}
+
+      - name: Build chart
+        run: uv run scripts/msp_tmax.py
+
+      - name: Commit if there is new data
+        id: commit
+        run: |
+          if git diff --quiet -- _data/msp_tmax.yml; then
+            echo "No new observations. Nothing to commit."
+            git checkout -- assets/images/msp-tmax.webp assets/images/msp-tmax-compact.webp
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last_date=$(sed -n 's/^last_date: //p' _data/msp_tmax.yml)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/msp_tmax.yml assets/images/msp-tmax.webp assets/images/msp-tmax-compact.webp
+          git commit -m "Update MSP temperature chart through ${last_date}"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN do not start a Pages build on their own.
+      - name: Request Pages build
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

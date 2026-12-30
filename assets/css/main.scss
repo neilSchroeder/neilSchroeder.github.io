@@ -156,6 +156,103 @@ a {
   padding-right: 0.75rem;
 }
 
+.greedy-nav .visible-links {
+  align-items: center;
+  overflow: visible;
+}
+
+.masthead__menu-item--parent {
+  align-items: center;
+  display: flex;
+  position: relative;
+  white-space: nowrap;
+
+  > a {
+    margin-right: 0 !important;
+    padding-right: 0.15rem !important;
+  }
+}
+
+.submenu__toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.6rem;
+  height: 1.75rem;
+  justify-content: center;
+  margin-right: 0.5rem;
+  padding: 0;
+  width: 1.5rem;
+
+  i {
+    transition: transform 150ms ease;
+  }
+
+  &[aria-expanded="true"] i {
+    transform: rotate(180deg);
+  }
+
+  &:hover {
+    color: var(--amber);
+  }
+}
+
+.greedy-nav .submenu {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 0.75rem 2rem var(--shadow);
+  display: none;
+  left: 0.5rem;
+  list-style: none;
+  margin: 0;
+  min-width: 9rem;
+  padding: 0.35rem;
+  position: absolute;
+  top: 100%;
+  z-index: 30;
+
+  li {
+    display: block;
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &::before {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--surface-raised);
+      color: var(--amber);
+    }
+  }
+}
+
+.masthead__menu-item--parent:hover .submenu,
+.submenu__toggle[aria-expanded="true"] + .submenu {
+  display: block;
+}
+
+.mobile-nav__children {
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 0 0.85rem !important;
+  position: static !important;
+
+  a {
+    font-size: 0.9em;
+    padding-bottom: 0.5rem !important;
+    padding-top: 0.5rem !important;
+  }
+}
+
 .mobile-nav {
   display: none;
 }
@@ -393,6 +490,140 @@ html[data-theme="light"] .theme__icon--sun {
   max-width: 74rem;
 }
 
+.home-topline {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+
+  + .home-intro {
+    clear: both;
+    padding-top: clamp(1rem, 2vw, 1.5rem);
+  }
+}
+
+// Let the climate card sit beside the page title on wide screens.
+@media (min-width: 48.0625em) {
+  .home-page .page__inner-wrap > header {
+    float: left;
+  }
+
+  .home-page .page .page__inner-wrap .page__content {
+    clear: none;
+    float: none;
+  }
+
+  .home-topline {
+    padding-top: 0;
+  }
+}
+
+.climate-glance {
+  --data-bg: #062a4b;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: auto auto;
+  padding: 0.5rem;
+  text-decoration: none;
+  transition: border-color 180ms ease;
+
+  &:visited {
+    color: var(--text);
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--teak);
+    color: var(--text);
+
+    .climate-glance__more {
+      color: var(--amber);
+    }
+  }
+}
+
+.climate-glance__chart,
+.climate-glance__map {
+  background: var(--data-bg);
+  border-radius: 2px;
+  display: block;
+  height: 7.5rem;
+}
+
+.climate-glance__chart {
+  aspect-ratio: 800 / 440;
+  width: auto;
+}
+
+.climate-glance__map {
+  aspect-ratio: 97.4 / 108;
+  padding: 0.6rem;
+  width: auto;
+}
+
+.climate-glance__state {
+  fill: #0b3a63;
+  stroke: #7fb2dd;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.climate-glance__pin {
+  fill: #e0b058;
+}
+
+.climate-glance__pin-dot {
+  fill: var(--data-bg);
+}
+
+.climate-glance__label {
+  fill: #ffffff;
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.climate-glance__caption {
+  align-items: baseline;
+  display: flex;
+  font-size: 0.75rem;
+  gap: 1rem;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  padding: 0 0.15rem;
+
+  strong {
+    color: var(--heading);
+  }
+}
+
+.climate-glance__more {
+  color: var(--sage);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.climate-figure {
+  margin: 0 0 2rem;
+
+  img {
+    border-radius: 3px;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  figcaption {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 0.75rem;
+  }
+}
+
 .eyebrow {
   color: var(--teak);
   font-size: 0.75rem;
@@ -596,6 +827,37 @@ html[data-theme="light"] .theme__icon--sun {
 }
 
 @media (max-width: 48em) {
+  .home-shell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-topline {
+    justify-content: stretch;
+    order: 1;
+    padding-top: 0;
+
+    + .home-intro {
+      padding-top: 1.35rem;
+    }
+  }
+
+  .home-feature,
+  .home-writing {
+    order: 2;
+  }
+
+  .climate-glance {
+    grid-template-columns: minmax(0, 2.02fr) minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .climate-glance__chart,
+  .climate-glance__map {
+    height: auto;
+    width: 100%;
+  }
+
   .home-intro {
     gap: 1.35rem;
     grid-template-columns: 1fr;

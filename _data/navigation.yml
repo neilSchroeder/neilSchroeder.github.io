@@ -5,6 +5,11 @@ main:
     url: /about/
   - title: "Work"
     url: /work/
+    children:
+      - title: "Climate"
+        url: /work/climate/
+      - title: "Résumé"
+        url: /work/resume/
   - title: "Blog"
     url: /blog/
   - title: "Contact"

@@ -8,6 +8,10 @@ classes: wide home-page
 {% assign latest = site.posts.first %}
 
 <div class="home-shell">
+  <div class="home-topline">
+    {% include climate-glance.html %}
+  </div>
+
   <section class="home-intro" aria-labelledby="home-title">
     <div class="home-intro__copy">
       <p class="eyebrow">Physicist · Software engineer · Writer</p>
