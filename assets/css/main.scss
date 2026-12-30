@@ -960,6 +960,33 @@ html[data-theme="light"] .theme__icon--sun {
   }
 }
 
+.resume-lede {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  max-width: 44rem;
+}
+
+.resume-list {
+  h3 + ul,
+  p + ul {
+    margin: 0.6rem 0 0;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+  }
+
+  li {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 0.3rem;
+  }
+
+  li::marker {
+    color: var(--teak);
+  }
+}
+
 @media (max-width: 48em) {
   .experience-list .writing-list__item {
     grid-template-columns: 1fr;

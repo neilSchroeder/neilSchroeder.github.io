@@ -32,7 +32,7 @@ classes: wide
   <article class="writing-list__item">
     <span class="eyebrow">Mar 2025 &ndash; Present</span>
     <div>
-      <h3>Senior Python Developer</h3>
+      <h3>Senior Developer</h3>
       <p>Eagle Rock Analytics</p>
     </div>
   </article>
