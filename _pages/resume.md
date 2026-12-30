@@ -75,14 +75,15 @@ classes: wide resume-page
     <div>
       <h3><a href="https://github.com/cal-adapt/climakitae">climakitae</a></h3>
       <ul>
-        <li>Raised test coverage from 30% to more than 80% and added a fluent query interface.</li>
+        <li>Primary maintainer and lead architect focusing on user experience, performance, and maintainability.</li>
+        <li>Raised test coverage from 30% to more than 80% and implemented regular coverage tracking.</li>
       </ul>
     </div>
   </article>
   <article class="writing-list__item">
     <span class="eyebrow">Open source</span>
     <div>
-      <h3>Upstream contributions</h3>
+      <h3>Upstream contributions</h3> 
       <ul>
         <li><a href="https://github.com/zarr-developers/VirtualiZarr/pull/822">VirtualiZarr #822</a>: parse Zarr v2 stores.</li>
         <li><a href="https://github.com/cubed-dev/cubed/pull/846">Cubed #846</a>: visualize plans that exceed memory.</li>
@@ -95,7 +96,7 @@ classes: wide resume-page
       <h3>Cloud data pipelines</h3>
       <ul>
         <li>Moved JupyterHub to infrastructure as code on EKS with OpenTofu.</li>
-        <li>Built Auto-HDP, which processes NOAA GHCNh data for 426 stations with AWS Batch and Step Functions.</li>
+        <li>Built automatic weather station data system that quality controls NOAA GHCNh data for 426 stations across CA using AWS Batch and Step Functions.</li>
         <li><a href="https://github.com/neilSchroeder/cae-polars-tools">CAE-Polars-Tools</a>: a Polars I/O plugin that streams Zarr arrays from S3.</li>
       </ul>
     </div>
@@ -105,13 +106,13 @@ classes: wide resume-page
     <div>
       <h3><a href="https://github.com/neilSchroeder/cms-ecal-scales-and-smearings">Precision energy calibration tool</a></h3>
       <ul>
-        <li>Fits 65 variables across tens of millions of Z&nbsp;&rarr;&nbsp;ee events for the CMS electromagnetic calorimeter.</li>
+        <li>Optimization of calibration factors using tens of millions of Z&nbsp;&rarr;&nbsp;ee events for the CMS electromagnetic calorimeter.</li>
       </ul>
     </div>
   </article>
 </div>
 
-<p>Publications are on the <a href="{{ '/work/' | relative_url }}">Work</a> page.</p>
+<p>A list of selected publications can be found on the <a href="{{ '/work/' | relative_url }}">Work</a> page.</p>
 
 <h2>Awards and Fellowships</h2>
 <div class="writing-list experience-list resume-list">
