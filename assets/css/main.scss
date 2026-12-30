@@ -394,6 +394,12 @@ html[data-theme="light"] .theme__icon--sun {
     background-color: var(--code-bg);
   }
 
+  // Match the theme's inline-code selector so its fixed dark background does not win.
+  :not(pre) > code {
+    background: var(--code-bg);
+    color: var(--text);
+  }
+
   table {
     border-color: var(--border);
   }
@@ -725,8 +731,10 @@ html[data-theme="light"] .theme__icon--sun {
   white-space: nowrap;
 }
 
+// Same measure as .page__content p so figures never run past the text.
 .climate-figure {
   margin: 0 0 2rem;
+  max-width: 72ch;
 
   img {
     border-radius: 3px;
