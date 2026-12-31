@@ -35,7 +35,7 @@ classes: wide
   <article class="writing-list__item">
     <span class="eyebrow">2026</span>
     <div>
-      <h3><a href="https://doi.org/10.1016/j.physletb.2026.141105">A measurement of the Higgs boson mass in the diphoton decay channel in proton-proton collisions at <math aria-label="square root of s"><msqrt><mi>s</mi></msqrt></math> = 13&nbsp;TeV</a></h3>
+      <h3><a href="https://doi.org/10.1016/j.physletb.2026.141105">A measurement of the Higgs boson mass in the diphoton decay channel in proton-proton collisions at sqrt(s) = 13&nbsp;TeV</a></h3>
       <small>CMS Collaboration &middot; Physics Letters B</small>
     </div>
   </article>
