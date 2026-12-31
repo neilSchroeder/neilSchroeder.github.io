@@ -97,7 +97,7 @@ social:
 
 # Analytics
 analytics:
-  provider               : "custom" # Cloudflare Web Analytics on the homepage only
+  provider               : "custom" # Cloudflare Web Analytics
   google:
     tracking_id          :
     anonymize_ip         : # true, false (default)
@@ -109,7 +109,7 @@ author:
   avatar           : "/assets/images/avatar_professional.webp"
   bio              : "Physicist and software engineer building open-source climate data tools."
   location         : "Minneapolis, MN"
-  email            : "neil.raymond.schroeder@email.com"
+  email            : "neil.raymond.schroeder@gmail.com"
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
@@ -125,7 +125,7 @@ author:
       url: "https://substack.com/@nschroed"
     - label: "Email"
       icon: "fas fa-fw fa-envelope-square"
-      url: "mailto:neil.raymond.schroeder@email.com"
+      url: "mailto:neil.raymond.schroeder@gmail.com"
 
 # Site Footer
 footer:
