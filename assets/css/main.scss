@@ -565,10 +565,6 @@ html[data-theme="light"] .theme__icon--sun {
     font-size: clamp(1.75rem, 2.6vw, 2.25rem);
     line-height: 1.1;
     margin: 0;
-
-    .header-link {
-      display: none;
-    }
   }
 }
 
@@ -1096,21 +1092,6 @@ html[data-theme="light"] .theme__icon--sun {
   }
 }
 
-.projects-profile {
-  margin: clamp(2.5rem, 6vw, 5rem) auto 0;
-  max-width: 50rem;
-
-  a {
-    display: block;
-  }
-
-  img {
-    border: 1px solid var(--border);
-    display: block;
-    height: auto;
-    width: 100%;
-  }
-}
 
 .about-page .page__inner-wrap {
   max-width: 74rem;
