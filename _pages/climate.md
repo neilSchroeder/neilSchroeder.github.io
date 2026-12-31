@@ -19,7 +19,7 @@ The following plot updates daily with the previous day's high temperature:
 
 I work with climate and atmospheric scientists to help folks in CA understand the impacts climate change will have on their communities. Some work on this has been done in MN, but not to the degree I am satisfied with. So here's MN's climate story for the next 30 years, as told from the view of the [Sup3rCC dataset](https://www.nlr.gov/analysis/sup3r). These data for the following plots were pulled, formatted, and manipulated using the open source software `climakitae` for which I am the lead maintainer.
 
-Every map below compares the same two periods: a modeled 2000-2014 and a modeled 2030-2059 under [SSP2-4.5, a middle-of-the-road emissions pathway](https://climatedata.ca/resource/understanding-shared-socio-economic-pathways-ssps/). The "change" signal you'll see in this article is should be read as relative to the early 2000s, not to today.
+Every map below compares the same two periods: a modeled 2000-2014 and a modeled 2030-2059 under [SSP2-4.5, a middle-of-the-road emissions pathway](https://climatedata.ca/resource/understanding-shared-socio-economic-pathways-ssps/). The "change" signal you'll see in this article should be read as relative to the early 2000s, not to today.
 
 ### A different kind of Minnesota winter
 
@@ -29,7 +29,7 @@ Let's start with a metric that many of us have already noticed changes in. Betwe
 
 That said, a thaw day is an opportunity for melting, not a measurement of snow on the ground. Whether a February thaw takes the snowpack with it depends on how deep the snow was and how long the warm spell lasts.
 
-Thankfully(?), our cold winters won't be going away any time soon. About 15% of the future model winters still have fewer thaw days than the 2000-2014 average, and the coldest future winter in the set (an average of about 7 °F, or -13.7 °C) is as cold as the coldest historical one. Take a look at the following plot (each map is a decade) and you can see how the shift in the number of windter days above builds through 2059.
+Thankfully(?), our cold winters won't be going away any time soon. About 15% of the future model winters still have fewer thaw days than the 2000-2014 average, and the coldest future winter in the set (an average of about 7 °F, or -13.7 °C) is as cold as the coldest historical one. Take a look at the following plot (each map is a decade) and you can see how the shift in the number of winter days above freezing builds through 2059.
 
 {% include mn-climate-figure.html src="winter-thaw-days-decades.webp" alt="Three maps of the change in winter days above freezing for 2030-2039, 2040-2049, and 2050-2059. The change grows from about 5 days in the 2030s to more than 15 days in parts of southern Minnesota in the 2050s." caption="Winter days above freezing by decade, as the median paired change from 2000-2014. Each decade includes natural variability." %}
 
@@ -45,7 +45,7 @@ Most of the figures in this article have three panels and come in two flavors.
 
 Just a quick note on the number of models per metric. Temperature and humidity metrics use five models. Precipitation metrics use three, because two models have a leap-year problem in their precipitation records that I didn't want to paper over, so I just dropped those ones. Three is enough for the purposes of this article.
 
-So let's jump in now with a classic: temperature. Statewide, the average temperature goes from 42.9 °F (6.1 °C) to 46.5 °F (8.0 °C), a warming of about 3.4 °F (1.9 °C). The five models range from +3.0 to +4.1 °F (+1.6 to +2.3 °C). Each model is a little bit different and uses slightly different mechanisms to give us a little bit of buffer room. But I don't want you to think I'm hiding anything with the median or an average somewhere. "Ah, but Neil: what if there's just one simulation that says it's going to get super hot and the rest say it'll get colder?". Great question. 
+So let's jump in now with a classic: temperature. Statewide, the average temperature goes from 42.9 °F (6.1 °C) to 46.5 °F (8.0 °C), a warming of about 3.4 °F (1.9 °C). The five models range from +3.0 to +4.1 °F (+1.6 to +2.3 °C). Each model is a little bit different and uses slightly different mechanisms to give us a little bit of buffer room.
 
 {% include mn-climate-figure.html src="temperature.webp" alt="Three maps of Minnesota mean annual temperature for 2000-2014, 2030-2059, and the change. The whole state warms by roughly 2.9 to 4.0 °F (1.6 to 2.2 °C)." caption="Mean temperature: the mean of all hourly temperatures." %}
 
@@ -69,7 +69,7 @@ Freezing degree days, a running total of how far and how long the daily mean sit
 
 {% include mn-climate-figure.html src="freezing-degree-days.webp" alt="Three maps of Minnesota freezing degree days, showing large decreases everywhere and the largest decreases in the northwest." caption="Freezing degree days: the annual sum of how far the daily mean falls below 32 °F (0 °C)." %}
 
-The coldest night of the year will likely warm by about 5.5 °F (3.1 °C), from -24 °F (-31 °C) to -19 °F (-28 °C) statewide. That's still pretty cold, so don't throw away the neck gators just yet. Minnesota will keep getting polar air outbreaks; they just get a little less extreme and a little less frequent.
+The coldest night of the year will likely warm by about 5.5 °F (3.1 °C), from -24 °F (-31 °C) to -19 °F (-28 °C) statewide. That's still pretty cold, so don't throw away the neck gaiters just yet. Minnesota will keep getting polar air outbreaks; they just get a little less extreme and a little less frequent.
 
 {% include mn-climate-figure.html src="coldest-night.webp" alt="Three maps of the annual coldest night in Minnesota. The north stays below -22 °F (-30 °C) historically and warms by about 5.5 °F (3 °C)." caption="Annual coldest night: the minimum daily low of each year. This is useful for plant hardiness, but it is not a full hardiness-zone assignment." %}
 
@@ -79,7 +79,7 @@ Earlier we talked about thaw days, but more thaw days is only half of the snow e
 
 {% include mn-climate-figure.html src="cold-precipitation-fraction.webp" alt="Three maps of the share of precipitation that falls on cold days. The share decreases across the state by about 2 to 4 percentage points." caption="Cold-day precipitation share: the percentage of annual precipitation on days with a mean below 32 °F (0 °C). This is a snow-related proxy, not a snowfall prediction." %}
 
-The color palette on this one is a little rough, but the share of precip on days below freezing drops from 9.6% to 7.3% statewide, so even less snow that we're getting now. All three precipitation models agree on the direction across southern Minnesota and two of three agree in the north &mdash; lake effect is tricky. However, the total amount of winter precipitation is much less certain. The median change is a small decrease (about 0.16 inches, or 4 mm), but the models range from -0.6 inches (-15 mm) to +0.5 inches (+13 mm), and no grid cell has all three models agreeing on direction.
+The color palette on this one is a little rough, but the share of precip on days below freezing drops from 9.6% to 7.3% statewide, so even less snow than we're getting now. All three precipitation models agree on the direction across southern Minnesota and two of three agree in the north &mdash; lake effect is tricky. However, the total amount of winter precipitation is much less certain. The median change is a small decrease (about 0.16 inches, or 4 mm), but the models range from -0.6 inches (-15 mm) to +0.5 inches (+13 mm), and no grid cell has all three models agreeing on direction.
 
 {% include mn-climate-figure.html src="winter-precipitation.webp" alt="Three maps of Minnesota winter precipitation. The change panel is mostly light blue, with the strongest decrease in the southeast." caption="Winter precipitation: total December, January, and February precipitation, without a split between rain and snow. Models disagree on the direction of change." %}
 
@@ -91,11 +91,11 @@ Okay, enough about winter. Let's pivot to road construction season, a.k.a. the s
 
 {% include mn-climate-figure.html src="corn-gdd.webp" alt="Three maps of Minnesota corn growing degree days from April to October. All of the state increases, with the largest values in the southwest." caption="Corn growing degree days: the April-October sum using the base 50 °F (10 °C), cap 86 °F (30 °C) convention." %}
 
-Corn growing degree days go from about 2,600 to 3,050 °F·days (1,445 to 1,695 °C·days), an increase of 420 °F·days (234 °C·days). If you're unfamiliar with growing degree days: each crop has an ideal temperature range for growing, and you can measure the total amount of growing you'll get for a given crop using degree days the same way we calculated it for Freezing Degree Days earlier. It's pretty common practice for predicting the growing season or changes to growing seasons and for corn it's usually in the range of 50°F to 84°F, or so. On the flip side, the southwest (already the warmest part of the stat) also picks up the most crop heat stress.
+Corn growing degree days go from about 2,600 to 3,050 °F·days (1,445 to 1,695 °C·days), an increase of 420 °F·days (234 °C·days). If you're unfamiliar with growing degree days: each crop has an ideal temperature range for growing, and you can measure the total amount of growing you'll get for a given crop using degree days the same way we calculated it for Freezing Degree Days earlier. It's pretty common practice for predicting the growing season or changes to growing seasons and for corn it's usually in the range of 50 °F to 86 °F. On the flip side, the southwest (already the warmest part of the state) also picks up the most crop heat stress.
 
 {% include mn-climate-figure.html src="killing-degree-days.webp" alt="Three maps of crop heat above 84 °F (29 °C) from April to October. Historical values are small. The future increase is largest in the southwest, up to about 54 °F·days (30 °C·days)." caption="Crop heat above 84 °F (29 °C): the April-October sum of hourly temperature above 84 °F (29 °C). The map uses °C·days. Some crop studies call this killing degree days. It is not a yield or crop mortality prediction." %}
 
-Just as you can measure growing degree days for corn (MN's most common crop), you can also measure the number of not-ideal-growing days, which is called "killing degree days". The name comes from the crop research industry, and it sounds only marginally worse than it is. It counts how much time is spent above 84 °F (29 °C), the temperature above which corn and soybean yields start to fall in published studies. It doesn't actually count dead plants. Statewide this metric triples, from about 15 to 45 °F·days (8 to 25 °C·days), and the model range from +10 to +64 °F·days (+6 to +36 °C·days). Corn's sensitivity depends on timing (heat during pollination is the worst case) and on soil moisture, so putting actual yield numbers on it is hard, but not impossible. 
+Just as you can measure growing degree days for corn (MN's most common crop), you can also measure the number of not-ideal-growing days, which is called "killing degree days". The name comes from the crop research industry, and it sounds only marginally worse than it is. It counts how much time is spent above 84 °F (29 °C), the temperature above which corn and soybean yields start to fall in published studies. It doesn't actually count dead plants. Statewide this metric triples, from about 15 to 45 °F·days (8 to 25 °C·days), and the models range from +10 to +64 °F·days (+6 to +36 °C·days). Corn's sensitivity depends on timing (heat during pollination is the worst case) and on soil moisture, so putting actual yield numbers on it is hard, but not impossible. 
 
 {% include mn-climate-figure.html src="frost-free-span.webp" alt="Three maps of the Minnesota frost-free span. The span increases by about 15 to 25 days across the state." caption="Frost-free span: the days between the last frost in January-July and the first frost in August-December. This is a timing indicator, not a guarantee of crop suitability." %}
 
@@ -113,7 +113,7 @@ Days above 90 °F (32.2 °C) roughly triple, from about 4.5 to 14 a year statewi
 
 But hot days can be escaped to some degree (pun intended). It's the hot nights that matter more for health and grid stress. Nights that stay above 70 °F (21.1 °C) go from about 6 to 16 a year. A hot night means less opportunity for people and infrastructure to cool off after a hot day. Folks with AC run it all night, and folks without it are hit the hardest.
 
-{% include mn-climate-figure.html src="warm-nights-70f.webp" alt="Three maps of Minnesota nights above 70 °F (21.1 °C). The south increases most, and a dark spot appears over the Twin Cities in the future and change maps." caption="Nights above 70 °F (21.1 °C): days with a daily minimum above that threshold." %}
+{% include mn-climate-figure.html src="warm-nights-70f.webp" alt="Three maps of Minnesota nights above 70 °F (21.1 °C). The south increases most, and a dark spot appears over Mille Lacs Lake in the future and change maps." caption="Nights above 70 °F (21.1 °C): days with a daily minimum above that threshold." %}
 
 The dark spot you see in the plots above is Mille Lacs. Sup3rCC learns fine-scale patterns from high-resolution historical data, and heating a massive body of water like Mille Lacs is like powering a heat battery. Water absorbs all that energy and then slowly dissipates it back into the air at night keeping air temps significantly higher for longer. 
 
@@ -125,7 +125,7 @@ Degree days are the standard way to estimate heating and cooling demand. Heating
 
 ### Wetter years can still have dry summers
 
-Okay, time to talk rain. Precipitation is a tricky thing to cover with public outreach around climate science because the biggest climate change signal in precipitation is its _variability_. Instead of seeing uniformly more or less precipication, what we often see is that the distribution splits itself, but the total rainfall tends to stay approximately the same. Days where it rains just a little bit tend to down down, so you end up with more dry spells. And days where it rains _a lot_ tend to go up, so you see more deluge rain. This has all kinds of impacts from increase flash flooding, and flooding in general, to more stress on crops and infrastructure. 
+Okay, time to talk rain. Precipitation is a tricky thing to cover with public outreach around climate science because the biggest climate change signal in precipitation is its _variability_. Instead of seeing uniformly more or less precipitation, what we often see is that the distribution splits itself, but the total rainfall tends to stay approximately the same. Days where it rains just a little bit tend to go down, so you end up with more dry spells. And days where it rains _a lot_ tend to go up, so you see more deluge rain. This has all kinds of impacts from increase flash flooding, and flooding in general, to more stress on crops and infrastructure. 
 
 Looking at the numbers for MN, annual precipitation barely moves in the median (+0.55 inches on a base of 30.5 inches, or +14 mm on 775 mm), and the three models span -1.5 to +0.75 inches (-37 to +19 mm). Less than 7% of the state has all three models agreeing on the direction. So as I mentioned above, the variability is a lot larger in the future scenario, and the variability itself is the climate change signal. 
 
@@ -155,7 +155,7 @@ On the thermal side, growing degree days (base 41 °F, or 5 °C) rise by about 6
 
 Put together, northern Minnesota gets more warmth and more summer drying at the same time. That is a pressure on spruce, fir, and paper birch, which already sit near the warm edge of their range. It doesn't mean those trees disappear by 2059. Established trees can persist for decades in a climate that no longer suits their seedlings, and soils, fire, insects, and deer browsing will shape what actually happens far more than any one map. 
 
-In general, I expect more fires and that line between boreal and prarie to slowly creep north. 
+In general, I expect more fires and that line between boreal and prairie to slowly creep north. 
 
 ### The next three decades are not a smooth ramp
 
