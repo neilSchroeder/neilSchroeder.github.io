@@ -1,7 +1,7 @@
 ---
 layout: single
 title:  "The Value of Scientific Training"
-date:   2026-12-25
+date:   2026-12-30
 excerpt: "Verifying solutions trumps hand-writing algorithms"
 categories: software-engineering
 tags:
